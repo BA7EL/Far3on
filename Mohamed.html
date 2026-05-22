@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Far3on | Mohamed Tamer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ================= المتغيرات والألوان الفرعونية ================= */
+        :root {
+            --pharaoh-gold: #D4AF37;
+            --pharaoh-dark-gold: #AA8222;
+            --pharaoh-blue: #ff0022; /* أزرق اللازورد */
+            --pharaoh-dark: #0B0F19; /* أسود ليلي */
+            --pharaoh-light: #F3F4F6;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-main);
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--pharaoh-dark);
+            color: var(--pharaoh-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ================= شاشة البداية (Splash Screen) ================= */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1s ease-in-out, visibility 1s;
+        }
+
+        .splash-title {
+            font-size: 5rem;
+            color: var(--pharaoh-gold);
+            letter-spacing: 5px;
+            animation: fadeInDown 1.5s ease;
+        }
+
+        .splash-title .number-3 {
+            color: var(--pharaoh-blue);
+            text-shadow: 0 0 10px var(--pharaoh-blue);
+        }
+
+        .splash-subtitle {
+            font-size: 2rem;
+            color: var(--pharaoh-light);
+            margin-top: 20px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 1s forwards;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ================= تأثير الأكواد المتساقطة (Matrix) ================= */
+        #matrix-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.15; /* شفافية الأكواد لكي لا تزعج القراءة */
+        }
+
+        /* ================= شريط التنقل (Navbar) ================= */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(11, 15, 25, 0.9);
+            border-bottom: 2px solid var(--pharaoh-gold);
+            z-index: 1000;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--pharaoh-gold);
+            text-decoration: none;
+        }
+        .logo .number-3 {
+            color: var(--pharaoh-blue);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: var(--pharaoh-light);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--pharaoh-gold);
+        }
+
+        /* ================= الأقسام العامة ================= */
+        section {
+            padding: 100px 50px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            color: var(--pharaoh-gold);
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--pharaoh-blue);
+            display: inline-block;
+            align-self: center;
+            padding-bottom: 10px;
+        }
+
+        /* ================= القسم الرئيسي (Hero) ================= */
+        #hero {
+            text-align: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            color: var(--pharaoh-gold);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px #000;
+        }
+
+        .hero-subtitle {
+            font-size: 2rem;
+            color: var(--pharaoh-light);
+            margin-bottom: 40px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 30px; /* إضافة مسافة سفلية للتنسيق في الفوتر */
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--pharaoh-blue);
+            color: var(--pharaoh-gold);
+            font-size: 2rem;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid var(--pharaoh-gold);
+        }
+
+        .social-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px var(--pharaoh-gold);
+        }
+
+        /* ================= أهمية البرمجة ================= */
+        .content-box {
+            background: rgba(30, 58, 138, 0.2);
+            border: 1px solid var(--pharaoh-gold);
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: justify;
+            font-size: 1.2rem;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.1);
+        }
+
+        /* ================= المهارات والخدمات (شبكة الكروت) ================= */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #111827, #1f2937);
+            border: 1px solid var(--pharaoh-blue);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--pharaoh-gold);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .card i {
+            font-size: 3rem;
+            color: var(--pharaoh-gold);
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            color: var(--pharaoh-light);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        /* ================= الفوتر (Footer) ================= */
+        footer {
+            background: #000;
+            padding: 40px 30px 20px;
+            text-align: center;
+            border-top: 2px solid var(--pharaoh-gold);
+            font-size: 1.1rem;
+        }
+
+        footer p {
+            margin: 10px 0;
+        }
+
+        footer a {
+            color: var(--pharaoh-gold);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: var(--pharaoh-blue);
+            text-shadow: 0 0 5px var(--pharaoh-gold);
+        }
+
+        /* استجابة الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none; /* يمكن تطويرها لقائمة برجر لاحقاً */
+            }
+            .splash-title { font-size: 3rem; }
+            .hero-title { font-size: 3rem; }
+            section { padding: 80px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="splash-screen">
+        <h1 class="splash-title">Far<span class="number-3">3</span>on</h1>
+        <h2 class="splash-subtitle">Mohamed Tamer</h2>
+    </div>
+
+    <canvas id="matrix-canvas"></canvas>
+
+    <header>
+        <a href="#hero" class="logo">Far<span class="number-3">3</span>on</a>
+        <nav>
+            <ul>
+                <li><a href="#hero">الرئيسية</a></li>
+                <li><a href="#about">عن المطور</a></li>
+                <li><a href="#importance">أهمية البرمجة</a></li>
+                <li><a href="#skills">المهارات</a></li>
+                <li><a href="#services">الخدمات</a></li>
+                <li><a href="#projects">المشاريع</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <h1 class="hero-title">Mohamed Tamer</h1>
+        <h2 class="hero-subtitle">مطور برمجيات مميز </h2>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">عن المطور</h2>
+        <div class="content-box">
+            <p>
+                محمد تامر، مطور برمجيات استثنائي يجمع بين دقة الأكواد البرمجية وعراقة التصميم. 
+                كما بنى الفراعنة أهراماتهم لتبقى آلاف السنين، يبني محمد تامر تطبيقات ومواقع ويب 
+                قوية ومستدامة بأحدث التقنيات. يتميز بالتفكير المنطقي، حل المشكلات المعقدة، 
+                والإبداع في تقديم حلول برمجية متكاملة تلبي احتياجات المستخدمين وتتجاوز التوقعات.
+            </p>
+            <br>
+            <p>
+                رؤيته تعتمد على أن الكود ليس مجرد سطور صماء، بل هو فن وعمارة رقمية تحتاج إلى 
+                مهندس عبقري ليخرجها بأفضل صورة، تماماً كالفن المعماري الفرعوني القديم.
+            </p>
+        </div>
+    </section>
+
+    <section id="importance">
+        <h2 class="section-title">أهمية البرمجة في عصرنا</h2>
+        <div class="content-box">
+            <p>
+                البرمجة هي لغة العصر والمستقبل. إنها السحر الحديث الذي يحول الأفكار الخيالية إلى 
+                واقع ملموس على شاشاتنا. من خلال البرمجة، نقوم بأتمتة المهام، تحليل البيانات الضخمة، 
+                وصناعة الذكاء الاصطناعي الذي يغير مجرى التاريخ. 
+            </p>
+            <br>
+            <p>
+                في عالم يتسارع فيه التطور التكنولوجي، يعتبر إتقان البرمجة قوة حقيقية. المبرمجون هم 
+                بناة الحضارة الرقمية، وهم من يصنعون الأدوات التي يستخدمها مليارات البشر يومياً، من 
+                تطبيقات التواصل إلى الأنظمة الطبية والمصرفية المعقدة.
+            </p>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title">المهارات التقنية</h2>
+        <div class="grid-container">
+            <div class="card">
+                <i class="fab fa-html5"></i>
+                <h3>HTML5 & CSS3</h3>
+                <p>بناء هياكل وتصاميم مواقع ويب عصرية ومتجاوبة مع كافة الشاشات بألوان جذابة.</p>
+            </div>
+            <div class="card">
+                <i class="fab fa-js"></i>
+                <h3>JavaScript</h3>
+                <p>إضافة التفاعلية والديناميكية للمواقع لبناء تجربة مستخدم سلسة وقوية.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-database"></i>
+                <h3>قواعد البيانات</h3>
+                <p>تصميم وإدارة قواعد البيانات لضمان حفظ واسترجاع المعلومات بكفاءة وأمان عالي.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-code"></i>
+                <h3>Clean Code</h3>
+                <p>كتابة أكواد نظيفة، قابلة للقراءة والتطوير والصيانة تماماً كالنقوش الفرعونية الخالدة.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title">الخدمات المقدمة</h2>
+        <div class="grid-container">
+            <div class="card">
+                <i class="fas fa-laptop-code"></i>
+                <h3>تطوير الويب</h3>
+                <p>برمجة مواقع ويب متكاملة من الصفر وحتى الرفع على الخوادم.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>تطبيقات متجاوبة</h3>
+                <p>تصميم تطبيقات تعمل بامتياز على الحواسيب، الأجهزة اللوحية، والهواتف الذكية.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-paint-brush"></i>
+                <h3>واجهات المستخدم (UI/UX)</h3>
+                <p>ابتكار واجهات مريحة للعين وسهلة الاستخدام ترضي جميع الزوار.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">معرض المشاريع</h2>
+        <div class="grid-container">
+            <div class="card">
+                <i class="fas fa-project-diagram"></i>
+                <h3>نظام إدارة الموارد</h3>
+                <p>تطبيق ويب شامل لإدارة موارد الشركات والموظفين بكفاءة عالية.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-shopping-cart"></i>
+                <h3>متجر إلكتروني</h3>
+                <p>منصة تجارة إلكترونية متكاملة مع بوابات دفع آمنة وسلة مشتريات ذكية.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-chart-line"></i>
+                <h3>لوحة تحكم ذكية</h3>
+                <p>لوحة تحكم لعرض البيانات والإحصائيات الحية للشركات بأسلوب تفاعلي.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="social-links">
+            <a href="https://wa.me/01010928213" class="social-btn" target="_blank" title="WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="https://www.instagram.com/_website_programming?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" class="social-btn" target="_blank" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+        </div>
+
+        <p>جميع الحقوق محفوظة 2026 &copy; <strong></strong></p>
+        <p>
+            Developed By 
+            <a href="https://ba7el.github.io/Ba7el/ba7el.html" target="_blank">Basel</a>
+        </p>
+    </footer>
+
+    <script>
+        // 1. إخفاء شاشة البداية بعد 3.5 ثانية
+        window.addEventListener('load', () => {
+            const splash = document.getElementById('splash-screen');
+            setTimeout(() => {
+                splash.style.opacity = '0';
+                setTimeout(() => {
+                    splash.style.visibility = 'hidden';
+                }, 1000); // الانتظار حتى انتهاء تأثير التلاشي
+            }, 3500); // مدة العرض
+        });
+
+        // 2. تأثير الأكواد المتساقطة (Matrix Rain Effect)
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+
+        // ضبط حجم الكانفاس ليناسب الشاشة
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        // الحروف المستخدمة في التساقط (حروف برمجية وفرعونية)
+        const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$+-*/=%""\'\'#&_(),.;:?!\\|{}<>[]^~';
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = [];
+
+        // تهيئة المصفوفة
+        for (let x = 0; x < columns; x++) {
+            drops[x] = 1;
+        }
+
+        // دالة رسم الأكواد
+        function drawMatrix() {
+            // إضافة طبقة شفافة سوداء لخلق تأثير الذيل
+            ctx.fillStyle = 'rgba(11, 15, 25, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // لون الأكواد (ذهبي فرعوني)
+            ctx.fillStyle = '#D4AF37'; 
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                // اختيار حرف عشوائي
+                const text = characters.charAt(Math.floor(Math.random() * characters.length));
+                
+                // رسم الحرف
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                // إعادة القطرة للأعلى بشكل عشوائي عند وصولها للأسفل
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                
+                // تحريك القطرة للأسفل
+                drops[i]++;
+            }
+        }
+
+        // تشغيل التأثير كل 33 ملي ثانية
+        setInterval(drawMatrix, 33);
+
+        // تحديث حجم الكانفاس عند تغيير حجم النافذة
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
